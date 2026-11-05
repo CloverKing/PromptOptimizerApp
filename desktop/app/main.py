@@ -172,6 +172,14 @@ class DesktopApp:
 
     # ---------- 启动 ----------
 
+    def _inject_script_path(self) -> Path:
+        """inject.js 的位置随运行形态不同：打包后在资源根，源码运行在 app/ 下。"""
+        base = paths.bundle_dir()
+        for candidate in (base / "inject.js", base / "app" / "inject.js"):
+            if candidate.is_file():
+                return candidate
+        return base / "inject.js"
+
     def prepare(self) -> int:
         web_root = paths.web_dist_dir()
         if not (web_root / "index.html").is_file():
@@ -221,7 +229,7 @@ class DesktopApp:
         if extra_args:
             os.environ["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"] = " ".join(extra_args)
 
-        inject_path = paths.bundle_dir() / "inject.js"
+        inject_path = self._inject_script_path()
         if inject_path.is_file():
             self._inject_source = inject_path.read_text(encoding="utf-8")
         else:
@@ -273,7 +281,14 @@ class DesktopApp:
                 "platform": sys.platform,
             }
             script = self._inject_source.replace("__PO_INFO__", json.dumps(info, ensure_ascii=False))
-            self._evaluate(script)
+            # 末尾返回一个布尔值，便于在日志里确认脚本真的生效了
+            script += "\n;!!(window.__poDesktop && window.__poDesktop.isDesktop);"
+            try:
+                if self.window is not None:
+                    injected = self.window.evaluate_js(script)
+                    log.debug("桌面脚本注入结果：%s", bool(injected))
+            except Exception:  # noqa: BLE001 - 页面跳转中可能失败
+                log.debug("桌面脚本注入失败", exc_info=True)
 
         if self.server and self.server.port_switched:
             self.toast(

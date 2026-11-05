@@ -12,7 +12,7 @@
 
 ```
 PromptOptimizerApp/
-├── upstream/                       # ① 源项目：git subtree 引入，v2.13.0，只读
+├── upstream/                       # ① 源项目：git subtree 引入，v2.15.1，只读
 │   ├── packages/core               #    业务内核
 │   ├── packages/ui                 #    组件库
 │   └── packages/web                #    Vite 前端入口（桌面端直接消费它的 dist）
@@ -86,7 +86,7 @@ PromptOptimizerApp.exe
 - 单实例：命名互斥量把关，重复双击不会开第二个进程，而是通过 `/__app/activate`
   让已有窗口从最小化恢复并置前
 
-窗口标题形如 `Prompt Optimizer v1.0.1`，版本号来自 `desktop/app/version.py`（CI 打 tag 时以 tag 为准）。
+窗口标题形如 `Prompt Optimizer v1.1.0`，版本号来自 `desktop/app/version.py`（CI 打 tag 时以 tag 为准）。
 
 ---
 
@@ -166,7 +166,7 @@ subtree 做的只是"把上游树替换成新版"，与本地新增文件不相�
 同步后建议：
 
 ```bash
-git tag v1.0.1 && git push origin main --tags   # 触发 CI 出 Release
+git tag v1.1.0 && git push origin main --tags   # 触发 CI 出 Release
 ```
 
 上游版本号会写进 `desktop/build-info.json`，程序启动时记录到日志，也可通过
@@ -202,7 +202,7 @@ git tag v1.0.1 && git push origin main --tags   # 触发 CI 出 Release
 | 存储后端 | 文件存储（可被 S3/WebDAV 备份） | IndexedDB（可用目录级备份） |
 | 自动更新 | electron-updater 静默更新 | 检查 Release 后提示手动下载 |
 | 内置代理设置 | 有（可配 HTTP 代理） | 无，跟随系统代理 |
-| 远程备份（S3/WebDAV） | 有 | 无 |
+| 远程备份（S3/WebDAV/Google Drive） | 有 | 无（依赖 Electron 主进程通道） |
 | 运行时依赖 | 自带 Chromium | 系统 WebView2（Win10/11 默认自带） |
 | 上游升级成本 | 跟随 merge 上游 package | `git subtree pull` + 重新打包 |
 
