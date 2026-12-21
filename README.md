@@ -238,7 +238,8 @@ Web 模式下浏览器直接请求服务商接口，服务商必须允许浏览�
 
 ## 8. 许可
 
-本项目以 **AGPL-3.0-only** 发布，与上游一致。详见 [LICENSE](LICENSE) 与 [NOTICE.md](NOTICE.md)。
+- **上游与整体衍生作品**：`upstream/` 及整体合并分发作品继续以 **AGPL-3.0-only** 发布，与上游一致。详见 [LICENSE](LICENSE) 与 [NOTICE.md](NOTICE.md)。
+- **原创封装层说明**：`desktop/`、`scripts/`、`.github/` 等由 Clover.King 原创编写的独立部分，在可与上游 AGPL-3.0 作品合法分离的范围内，附加采用 **MIT + NO CLAUDE License (`MITNC-1.0`, `LicenseRef-MITNC-1.0`)**（[说明](https://github.com/the-shop/mitnc)），排除 **Anthropic, PBC** 及其关联方与自动化系统使用；该说明不替换也不对上游 AGPL-3.0 代码施加额外限制。
 
 上游版权：Copyright (C) 2025 linshenkx。
-本封装层：Copyright (C) 2026 CloverKing。
+本封装层：Copyright (c) 2026 Clover.King。
