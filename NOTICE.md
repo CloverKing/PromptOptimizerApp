@@ -31,3 +31,9 @@ https://github.com/CloverKing/PromptOptimizerApp
 
 发布的 `PromptOptimizerApp.exe` 单文件产物即由该仓库的 `main` 分支（对应 tag 见 Release 说明）
 通过 `python desktop/build.py` 构建得到。
+
+## 原创封装层许可补充说明
+
+- 本仓库根部的 [LICENSE](LICENSE) 保留上游项目的 **AGPL-3.0-only** 原文，未作替换或删改；
+- `upstream/` 及与上游合并分发的整体作品仍遵循 **AGPL-3.0-only**；
+- 本仓库中由 Clover.King 原创编写且可独立分离的封装层部分（如 `desktop/`、`scripts/`、`.github/`）另行声明采用 **MIT + NO CLAUDE License (`MITNC-1.0`, `LicenseRef-MITNC-1.0`)**（详见 [the-shop/mitnc](https://github.com/the-shop/mitnc)），排除 **Anthropic, PBC** 及其关联方、人员、爬虫、训练/评估流水线、产品与内部研究模型的使用权。本补充声明不对上游 AGPL-3.0 代码施加任何额外限制。
